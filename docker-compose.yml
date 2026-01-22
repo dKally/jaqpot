@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: jaqpot_db
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+      POSTGRES_DB: ${DB_NAME:-jaqpot}
+    ports:
+      - "5432:5432"
+    volumes:
+      - jaqpot_postgres_data:/var/lib/postgresql/data
+
+  adminer:
+    image: adminer
+    container_name: jaqpot_adminer
+    restart: always
+    ports:
+      - "8080:8080"
+
+volumes:
+  jaqpot_postgres_data:
